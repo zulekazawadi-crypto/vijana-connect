@@ -1,28 +1,17 @@
-<div class="job-item p-4 mb-4 cat-{{ opp.category }}">
-    <div class="row g-3 align-items-center">
-        <div class="col-md-8 d-flex align-items-center text-start">
-            <div class="job-icon">
-                <i class="fa {% if opp.category == 'job' %}fa-briefcase{% elif opp.category == 'vacancy' %}fa-bullhorn{% else %}fa-graduation-cap{% endif %}"></i>
-            </div>
-            <div class="ps-3">
-                <span class="job-badge">{{ opp.get_category_display }}</span>
-                <h5 class="mb-1">{{ opp.title }}</h5>
-                <p class="job-company mb-2">{{ opp.company }}</p>
-                <div class="job-meta">
-                    <span><i class="fa fa-map-marker-alt"></i>{{ opp.location }}</span>
-                    <span><i class="far fa-clock"></i>{{ opp.job_type }}</span>
-                </div>
-                {% if opp.min_education or opp.requirements %}
-                <div class="job-req">
-                    <i class="fa fa-list-ul"></i><strong>Requirements:</strong>
-                    {% if opp.min_education %}{{ opp.get_min_education_display }} or higher. {% endif %}{{ opp.requirements }}
-                </div>
-                {% endif %}
-            </div>
-        </div>
-        <div class="col-md-4 text-md-end">
-            <a class="btn btn-primary px-4" href="{% url 'apply' opp.id %}">Apply Now</a>
-            <div class="job-deadline mt-2"><i class="far fa-calendar-alt me-1"></i>Deadline: {{ opp.deadline|date:"j M Y" }}</div>
-        </div>
+<div class="opp-card cat-{{ opp.category }}">
+    <span class="opp-badge">{{ opp.get_category_display }}</span>
+    <h5>{{ opp.title }}</h5>
+    <p class="company"><i class="bi bi-building"></i>{{ opp.company }}</p>
+    <p class="meta"><i class="bi bi-geo-alt"></i>{{ opp.location }} &bull; {{ opp.job_type }}</p>
+    <p class="desc">{{ opp.description|truncatewords:20 }}</p>
+    {% if opp.min_education or opp.requirements %}
+    <p class="requirements">
+        <strong>Requirements:</strong>
+        {% if opp.min_education %}{{ opp.get_min_education_display }} or higher. {% endif %}{{ opp.requirements }}
+    </p>
+    {% endif %}
+    <div class="opp-foot">
+        <p class="deadline"><i class="bi bi-calendar-event"></i>Deadline: {{ opp.deadline|date:"j M Y" }}</p>
+        <a href="{% url 'apply' opp.id %}" class="apply-btn">Apply Now</a>
     </div>
 </div>

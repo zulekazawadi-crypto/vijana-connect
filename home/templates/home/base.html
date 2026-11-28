@@ -8,15 +8,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>document.documentElement.classList.add('js');</script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-
-    <!-- custom.css first, then site.css, so the new design wins -->
-    <link href="{% static 'home/custom.css' %}" rel="stylesheet">
-    <link href="{% static 'home/site.css' %}" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{% static 'home/main.css' %}" rel="stylesheet">
     {% block extra_css %}{% endblock %}
 </head>
 
@@ -27,42 +21,44 @@
     {% url 'about' as url_about %}
     {% url 'contact' as url_contact %}
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
-        <div class="container">
-            <a class="navbar-brand" href="{% url 'index' %}">Vijana<span>Connect</span></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="mainMenu">
-                <ul class="navbar-nav ms-auto align-items-lg-center">
-                    <li class="nav-item"><a href="{{ url_index }}" class="nav-link {% if request.path == url_index %}active{% endif %}">Home</a></li>
-                    <li class="nav-item"><a href="{{ url_opps }}" class="nav-link {% if request.path == url_opps %}active{% endif %}">Opportunities</a></li>
-                    <li class="nav-item"><a href="{{ url_training }}" class="nav-link {% if request.path == url_training %}active{% endif %}">Training</a></li>
-                    <li class="nav-item"><a href="{{ url_about }}" class="nav-link {% if request.path == url_about %}active{% endif %}">About Us</a></li>
-                    <li class="nav-item"><a href="{{ url_contact }}" class="nav-link {% if request.path == url_contact %}active{% endif %}">Contact</a></li>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+        <nav class="nav-wrap">
+            <a class="logo" href="{% url 'index' %}"><h2>Vijana<span>Connect</span></h2></a>
 
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu"><i class="bi bi-list"></i></button>
+
+            <div class="nav-collapse" id="navCollapse">
+                <ul class="nav-links">
+                    <li><a href="{{ url_index }}" class="{% if request.path == url_index %}active{% endif %}">Home</a></li>
+                    <li><a href="{{ url_opps }}" class="{% if request.path == url_opps %}active{% endif %}">Opportunities</a></li>
+                    <li><a href="{{ url_training }}" class="{% if request.path == url_training %}active{% endif %}">Training</a></li>
+                    <li><a href="{{ url_about }}" class="{% if request.path == url_about %}active{% endif %}">About Us</a></li>
+                    <li><a href="{{ url_contact }}" class="{% if request.path == url_contact %}active{% endif %}">Contact</a></li>
+                </ul>
+
+                <div class="nav-buttons">
                     {% if user.is_authenticated %}
-                    <li class="nav-item dropdown ms-lg-3">
-                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-user-circle me-1"></i>{{ user.username }}</a>
-                        <div class="dropdown-menu dropdown-menu-end">
-                            <a href="{% url 'my_applications' %}" class="dropdown-item">My Applications</a>
-                            <a href="{% url 'my_enrollments' %}" class="dropdown-item">My Enrollments</a>
-                            <a href="{% url 'profile' %}" class="dropdown-item">My Profile</a>
+                    <div class="user-menu" id="userMenu">
+                        <button type="button" class="user-btn" id="userBtn"><i class="bi bi-person-circle me-1"></i>{{ user.username }} <i class="bi bi-chevron-down ms-1"></i></button>
+                        <div class="user-dropdown">
+                            <a href="{% url 'my_applications' %}">My Applications</a>
+                            <a href="{% url 'my_enrollments' %}">My Enrollments</a>
+                            <a href="{% url 'profile' %}">My Profile</a>
                             <form method="post" action="{% url 'logout' %}">
                                 {% csrf_token %}
-                                <button type="submit" class="dropdown-item">Logout</button>
+                                <button type="submit">Logout</button>
                             </form>
                         </div>
-                    </li>
+                    </div>
                     {% else %}
-                    <li class="nav-item ms-lg-3"><a href="{% url 'login' %}" class="nav-link">Login</a></li>
-                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a href="{% url 'register' %}" class="btn btn-gold btn-sm">Register</a></li>
+                    <a href="{% url 'login' %}" class="login-btn">Login</a>
+                    <a href="{% url 'register' %}" class="register-btn">Register</a>
                     {% endif %}
-                </ul>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
     <!-- Messages from the backend -->
     {% if messages %}
@@ -73,72 +69,51 @@
     </div>
     {% endif %}
 
-    <!-- Page content -->
-    {% block content %}{% endblock %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
 
-        <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container footer-main">
-            <div class="row g-5">
-
+    <!-- Footer -->
+    <footer class="big-footer">
+        <div class="container">
+            <div class="row g-4">
                 <div class="col-lg-4 col-md-6">
-                    <h4 class="footer-brand">Vijana<span>Connect</span></h4>
-                    <p class="mt-3">Connecting young people to jobs, vacancies, attachments and skills training across Kenya. Register free, apply in minutes and track every step.</p>
+                    <h4>Vijana<span>Connect</span></h4>
+                    <p>Connecting young people to jobs, vacancies, attachments and skills training across Kenya.</p>
                     <div class="socials">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                    <span class="secure-badge"><i class="fa fa-lock"></i> Secure M-Pesa payments</span>
-                </div>
-
-                <div class="col-lg-2 col-md-6 col-6">
-                    <h5>Company</h5>
-                    <div class="footer-links">
-                        <a href="{% url 'about' %}">About Us</a>
-                        <a href="{% url 'contact' %}">Contact Us</a>
-                        <a href="{% url 'training' %}">Training</a>
+                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
                     </div>
                 </div>
-
-                <div class="col-lg-3 col-md-6 col-6">
-                    <h5>Browse</h5>
-                    <div class="footer-links">
-                        <a href="{% url 'opportunities' %}?filter=job">Jobs</a>
-                        <a href="{% url 'opportunities' %}?filter=vacancy">Vacancies</a>
-                        <a href="{% url 'opportunities' %}?filter=attachment">Attachments</a>
-                    </div>
+                <div class="col-6 col-lg-2">
+                    <h6>Explore</h6>
+                    <a href="{% url 'opportunities' %}">Opportunities</a>
+                    <a href="{% url 'training' %}">Training</a>
+                    <a href="{% url 'about' %}">About Us</a>
                 </div>
-
+                <div class="col-6 col-lg-3">
+                    <h6>Support</h6>
+                    <a href="{% url 'contact' %}">Contact</a>
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}">Register</a>
+                </div>
                 <div class="col-lg-3 col-md-6">
-                    <h5>Get in touch</h5>
-                    <div class="footer-contact">
-                        <p><i class="fa fa-map-marker-alt"></i>Nairobi, Kenya</p>
-                        <p><i class="fa fa-phone-alt"></i>+254 700 000 000</p>
-                        <p><i class="fa fa-envelope"></i>info@vijanaconnect.co.ke</p>
-                    </div>
-                    {% if not user.is_authenticated %}
-                    <a href="{% url 'register' %}" class="btn btn-gold btn-sm mt-2">Join Free</a>
-                    {% endif %}
+                    <h6>Get in touch</h6>
+                    <p><i class="bi bi-geo-alt"></i>Nairobi, Kenya</p>
+                    <p><i class="bi bi-telephone"></i>+254 700 000 000</p>
+                    <p><i class="bi bi-envelope"></i>info@vijanaconnect.co.ke</p>
                 </div>
-
             </div>
-        </div>
-
-        <div class="footer-bottom">
-            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <span>&copy; 2026 Vijana Connect. All rights reserved.</span>
-                <span>Made with <i class="fa fa-heart text-warning"></i> in Kenya</span>
-            </div>
+            <div class="footer-bottom">&copy; 2026 Vijana Connect. All rights reserved.</div>
         </div>
     </footer>
 
+    <a href="#" id="backToTop" class="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Back to top button -->
-    <a href="#" id="backToTop" class="back-to-top" aria-label="Back to top"><i class="fa fa-arrow-up"></i></a>
-    <script src="{% static 'home/custom.js' %}"></script>
-    <script src="{% static 'home/effects.js' %}"></script>
+    <script src="{% static 'home/main.js' %}"></script>
     {% block extra_js %}{% endblock %}
 </body>
 

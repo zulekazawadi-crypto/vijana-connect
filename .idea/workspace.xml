@@ -8,9 +8,13 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/home/templates/home/about.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/about.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/home/templates/home/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/base.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/home/templates/home/contact.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/contact.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/home/templates/home/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/home/templates/home/opportunities.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/opportunities.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/home/templates/home/partials/job_item.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/partials/job_item.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/myproject/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/myproject/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/home/templates/home/partials/page_header.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/partials/page_header.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/home/templates/home/training.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/training.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/home/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/home/views.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,8 +26,8 @@
       <list>
         <option value="HTML File" />
         <option value="Python Script" />
-        <option value="CSS File" />
         <option value="JavaScript File" />
+        <option value="CSS File" />
       </list>
     </option>
   </component>
@@ -32,23 +36,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.158882519039833" />
-      <entry key="MS500" value="2.9354989715003983" />
-      <entry key="S2" value="6.624924501336225" />
-      <entry key="S5" value="10.323619523171926" />
-      <entry key="S10" value="14.427436937773418" />
-      <entry key="S30" value="20.237700336754504" />
-      <entry key="S60" value="22.411572971215325" />
-      <entry key="M2" value="23.68328237886215" />
-      <entry key="M5" value="26.888946358567107" />
-      <entry key="M10" value="37.06553784140413" />
-      <entry key="M15" value="47.140380201075494" />
-      <entry key="M30" value="66.66787308552698" />
-      <entry key="H1" value="82.88601015039607" />
-      <entry key="H2" value="93.72954079117282" />
-      <entry key="H4" value="100.89590059335939" />
-      <entry key="D1" value="161.23543368470064" />
-      <entry key="W1" value="281.56292923603684" />
+      <entry key="MS100" value="1.572161053074749" />
+      <entry key="MS500" value="2.313379119876446" />
+      <entry key="S2" value="3.8876610891721017" />
+      <entry key="S5" value="4.929125772907413" />
+      <entry key="S10" value="5.416796494000292" />
+      <entry key="S30" value="5.793824219117886" />
+      <entry key="S60" value="5.902358748146523" />
+      <entry key="M2" value="6.365811750312224" />
+      <entry key="M5" value="11.330447521155826" />
+      <entry key="M10" value="22.525238614273448" />
+      <entry key="M15" value="33.516012286217276" />
+      <entry key="M30" value="56.937597423814786" />
+      <entry key="H1" value="78.45137631806433" />
+      <entry key="H2" value="93.63147268568183" />
+      <entry key="H4" value="103.5585989450608" />
+      <entry key="D1" value="166.33412187344072" />
+      <entry key="W1" value="287.3375470968788" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -70,23 +74,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9814710493087059" />
-      <entry key="MS500" value="2.858911107975599" />
-      <entry key="S2" value="6.586275341816012" />
-      <entry key="S5" value="10.299778028299643" />
-      <entry key="S10" value="14.410883437842047" />
-      <entry key="S30" value="20.23006195301126" />
-      <entry key="S60" value="22.407364727517507" />
-      <entry key="M2" value="23.681064054577664" />
-      <entry key="M5" value="26.887916738799586" />
-      <entry key="M10" value="37.06479140295447" />
-      <entry key="M15" value="47.13973033575861" />
-      <entry key="M30" value="66.66740032286393" />
-      <entry key="H1" value="82.88571055635589" />
-      <entry key="H2" value="93.72936416721762" />
-      <entry key="H4" value="100.89579884515261" />
-      <entry key="D1" value="161.2354066675924" />
-      <entry key="W1" value="281.562922660656" />
+      <entry key="MS100" value="1.3673553183396625" />
+      <entry key="MS500" value="2.1580034575978413" />
+      <entry key="S2" value="3.806765300400366" />
+      <entry key="S5" value="4.890388501431413" />
+      <entry key="S10" value="5.396155828745633" />
+      <entry key="S30" value="5.786637735124962" />
+      <entry key="S60" value="5.898724308421114" />
+      <entry key="M2" value="6.363945889569126" />
+      <entry key="M5" value="11.329509495987752" />
+      <entry key="M10" value="22.524538650384308" />
+      <entry key="M15" value="33.51538812957835" />
+      <entry key="M30" value="56.9371137737662" />
+      <entry key="H1" value="78.45105321728958" />
+      <entry key="H2" value="93.63127694009813" />
+      <entry key="H4" value="103.55848525561055" />
+      <entry key="D1" value="166.33409245619978" />
+      <entry key="W1" value="287.337540162309" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -98,27 +102,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.OpenDjangoStructureViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/kibet/PycharmProjects/PythonProject",
-    "list.type.of.created.stylesheet": "CSS",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/kibet/PycharmProjects/PythonProject&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="PythonProject" type="Python.DjangoServer" factoryName="Django server">
       <module name="PythonProject" />
@@ -165,7 +169,8 @@
       <workItem from="1794390646676" duration="8257000" />
       <workItem from="1794466624495" duration="4917000" />
       <workItem from="1794493929910" duration="4768000" />
-      <workItem from="1794828262572" duration="55220000" />
+      <workItem from="1794828262572" duration="55594000" />
+      <workItem from="1795898476533" duration="1816000" />
     </task>
     <servers />
   </component>
