@@ -231,3 +231,9 @@ a { text-decoration: none; }
     .home-hero { padding: 60px 0 100px; }
     .home-section { padding: 65px 0; }
 }
+
+/* ---------- File upload fields, checkboxes and help text ---------- */
+.contact-form input[type="file"] { padding: 8px 10px; background: #f8fbf9; border-style: dashed; }
+.contact-form input[type="checkbox"] { width: auto; margin: 0 10px 0 0; flex-shrink: 0; }
+.checkbox-label { display: flex !important; align-items: flex-start; font-weight: 500 !important; color: #444 !important; margin: 8px 0 14px; }
+.help-text { display: block; color: var(--muted); margin: -10px 0 14px; font-size: 0.85rem; }

@@ -10,9 +10,16 @@ urlpatterns = [
     path('about/', views.about, name='about'),
     path('contact/', views.contact, name='contact'),
 
+    # Posting opportunities on the website
+    path('post-opportunity/', views.post_opportunity, name='post_opportunity'),
+    path('my-postings/', views.my_postings, name='my_postings'),
+
     # Apply and enroll (the number in the address is the item's id)
     path('apply/<int:opp_id>/', views.apply, name='apply'),
     path('enroll/<int:course_id>/', views.enroll, name='enroll'),
+
+    # Protected uploaded documents
+    path('documents/<int:enrollment_id>/<str:kind>/', views.enrollment_document, name='enrollment_document'),
 
     # Payment for a training course
     path('pay/<int:enrollment_id>/', views.pay, name='pay'),

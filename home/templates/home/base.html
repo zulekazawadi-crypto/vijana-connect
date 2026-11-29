@@ -35,6 +35,7 @@
                     <li><a href="{{ url_training }}" class="{% if request.path == url_training %}active{% endif %}">Training</a></li>
                     <li><a href="{{ url_about }}" class="{% if request.path == url_about %}active{% endif %}">About Us</a></li>
                     <li><a href="{{ url_contact }}" class="{% if request.path == url_contact %}active{% endif %}">Contact</a></li>
+                    <li><a href="{% url 'post_opportunity' %}">Post a Job</a></li>
                 </ul>
 
                 <div class="nav-buttons">
@@ -45,6 +46,7 @@
                             <a href="{% url 'my_applications' %}">My Applications</a>
                             <a href="{% url 'my_enrollments' %}">My Enrollments</a>
                             <a href="{% url 'profile' %}">My Profile</a>
+                            <a href="{% url 'my_postings' %}">My Postings</a>
                             <form method="post" action="{% url 'logout' %}">
                                 {% csrf_token %}
                                 <button type="submit">Logout</button>

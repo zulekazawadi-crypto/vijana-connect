@@ -1,17 +1,18 @@
 import json
+import mimetypes
 
 from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.http import JsonResponse
+from django.db.models import Count
+from django.http import FileResponse, Http404, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
 from .models import Opportunity, Training, Application, Enrollment, Profile, ContactMessage, Payment
-from .forms import RegisterForm, ProfileForm, ApplicationForm, EnrollmentForm
+from .forms import RegisterForm, ProfileForm, ApplicationForm, EnrollmentForm, OpportunityForm
 from .mpesa import stk_push, stk_query, format_phone, MpesaError
-
 def index(request):
     # Latest active opportunities and counts for the homepage
     active = Opportunity.objects.filter(is_active=True).order_by('-id')
@@ -144,7 +145,7 @@ def apply(request, opp_id):
 
 @login_required
 def enroll(request, course_id):
-    """Enrollment form for one training course. Paid courses go on to the payment page."""
+    """Enrollment form for one training course. Some courses also ask for documents."""
     course = get_object_or_404(Training, id=course_id)
 
     if Enrollment.objects.filter(user=request.user, training=course).exists():
@@ -152,7 +153,8 @@ def enroll(request, course_id):
         return redirect('training')
 
     if request.method == 'POST':
-        form = EnrollmentForm(request.POST)
+        # request.FILES carries the uploaded documents
+        form = EnrollmentForm(request.POST, request.FILES, require_docs=course.requires_documents)
         if form.is_valid():
             enrollment = form.save(commit=False)
             enrollment.user = request.user
@@ -174,16 +176,19 @@ def enroll(request, course_id):
                 'phone': user_profile.phone,
                 'education': user_profile.education,
             })
-        form = EnrollmentForm(initial=initial)
+        form = EnrollmentForm(initial=initial, require_docs=course.requires_documents)
+
+    subheading = f'Duration: {course.duration}'
+    if course.requires_documents:
+        subheading += '. Please attach scanned copies of your documents.'
 
     return render(request, 'home/details_form.html', {
         'form': form,
         'page_title': 'Enroll',
         'heading': f'Enroll: {course.title}',
-        'subheading': f'Duration: {course.duration}',
+        'subheading': subheading,
         'button_text': 'Enroll Now',
     })
-
 
 @login_required
 def pay(request, enrollment_id):
@@ -318,3 +323,59 @@ def check_payment(request, payment_id):
                 messages.warning(request, f'The payment did not go through: {payment.result_desc}')
 
     return redirect('my_enrollments')
+
+
+@login_required
+def post_opportunity(request):
+    """Anyone logged in can post an opportunity. Posts from normal users wait for approval."""
+    if request.method == 'POST':
+        form = OpportunityForm(request.POST)
+        if form.is_valid():
+            opportunity = form.save(commit=False)
+            opportunity.posted_by = request.user
+            opportunity.is_active = request.user.is_staff   # staff go live at once, others wait
+            opportunity.save()
+            if opportunity.is_active:
+                messages.success(request, 'Your opportunity is now live.')
+            else:
+                messages.success(request, 'Thank you! Your opportunity was sent and will appear once it is approved.')
+            return redirect('my_postings')
+    else:
+        form = OpportunityForm()
+
+    return render(request, 'home/details_form.html', {
+        'form': form,
+        'page_title': 'Post an Opportunity',
+        'heading': 'Post an Opportunity',
+        'subheading': 'Add a job, vacancy or attachment. It will be reviewed before it appears on the site.',
+        'button_text': 'Submit Opportunity',
+    })
+
+
+@login_required
+def my_postings(request):
+    """Shows the opportunities this user posted, whether they are approved, and how many applied."""
+    postings = (Opportunity.objects.filter(posted_by=request.user)
+                .annotate(num_applicants=Count('applications'))
+                .order_by('-id'))
+    return render(request, 'home/my_postings.html', {'postings': postings})
+
+
+@login_required
+def enrollment_document(request, enrollment_id, kind):
+    """Opens one uploaded document. Only the learner and staff are allowed to see it."""
+    enrollment = get_object_or_404(Enrollment, id=enrollment_id)
+    if not (request.user.is_staff or enrollment.user_id == request.user.id):
+        raise Http404
+
+    files = {
+        'birth-certificate': enrollment.birth_certificate,
+        'kcse-certificate': enrollment.kcse_certificate,
+        'national-id': enrollment.national_id,
+    }
+    document = files.get(kind)
+    if not document:
+        raise Http404
+
+    content_type = mimetypes.guess_type(document.name)[0] or 'application/octet-stream'
+    return FileResponse(document.open('rb'), content_type=content_type)

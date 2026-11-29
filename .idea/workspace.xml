@@ -5,16 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="41bb2159-2555-4bf4-ae3b-4147d6cbaf43" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/home/templates/home/about.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/about.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/home/admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/home/admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/home/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/home/forms.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/home/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/home/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/home/static/home/main.css" beforeDir="false" afterPath="$PROJECT_DIR$/home/static/home/main.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/home/templates/home/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/base.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/home/templates/home/contact.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/contact.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/home/templates/home/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/home/templates/home/details_form.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/details_form.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/home/templates/home/opportunities.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/opportunities.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/home/templates/home/partials/job_item.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/partials/job_item.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/home/templates/home/partials/page_header.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/partials/page_header.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/home/templates/home/training.html" beforeDir="false" afterPath="$PROJECT_DIR$/home/templates/home/training.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/home/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/home/urls.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/home/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/home/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/myproject/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/myproject/settings.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,10 +26,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="HTML File" />
         <option value="Python Script" />
         <option value="JavaScript File" />
         <option value="CSS File" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -36,23 +38,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.572161053074749" />
-      <entry key="MS500" value="2.313379119876446" />
-      <entry key="S2" value="3.8876610891721017" />
-      <entry key="S5" value="4.929125772907413" />
-      <entry key="S10" value="5.416796494000292" />
-      <entry key="S30" value="5.793824219117886" />
-      <entry key="S60" value="5.902358748146523" />
-      <entry key="M2" value="6.365811750312224" />
-      <entry key="M5" value="11.330447521155826" />
-      <entry key="M10" value="22.525238614273448" />
-      <entry key="M15" value="33.516012286217276" />
-      <entry key="M30" value="56.937597423814786" />
-      <entry key="H1" value="78.45137631806433" />
-      <entry key="H2" value="93.63147268568183" />
-      <entry key="H4" value="103.5585989450608" />
-      <entry key="D1" value="166.33412187344072" />
-      <entry key="W1" value="287.3375470968788" />
+      <entry key="MS100" value="1.2478831750829895" />
+      <entry key="MS500" value="2.7806956455090575" />
+      <entry key="S2" value="5.970678861461265" />
+      <entry key="S5" value="10.17484342009189" />
+      <entry key="S10" value="15.36816120833506" />
+      <entry key="S30" value="22.85147637202943" />
+      <entry key="S60" value="25.663773083280766" />
+      <entry key="M2" value="27.634178916910795" />
+      <entry key="M5" value="33.4247480825521" />
+      <entry key="M10" value="44.84590111507603" />
+      <entry key="M15" value="55.915618393844404" />
+      <entry key="M30" value="79.48025364880357" />
+      <entry key="H1" value="101.15047712151205" />
+      <entry key="H2" value="116.45552767050305" />
+      <entry key="H4" value="126.46229057771119" />
+      <entry key="D1" value="189.30931424154065" />
+      <entry key="W1" value="310.33159313645604" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -74,23 +76,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.3673553183396625" />
-      <entry key="MS500" value="2.1580034575978413" />
-      <entry key="S2" value="3.806765300400366" />
-      <entry key="S5" value="4.890388501431413" />
-      <entry key="S10" value="5.396155828745633" />
-      <entry key="S30" value="5.786637735124962" />
-      <entry key="S60" value="5.898724308421114" />
-      <entry key="M2" value="6.363945889569126" />
-      <entry key="M5" value="11.329509495987752" />
-      <entry key="M10" value="22.524538650384308" />
-      <entry key="M15" value="33.51538812957835" />
-      <entry key="M30" value="56.9371137737662" />
-      <entry key="H1" value="78.45105321728958" />
-      <entry key="H2" value="93.63127694009813" />
-      <entry key="H4" value="103.55848525561055" />
-      <entry key="D1" value="166.33409245619978" />
-      <entry key="W1" value="287.337540162309" />
+      <entry key="MS100" value="1.0631471163245905" />
+      <entry key="MS500" value="2.703041493293526" />
+      <entry key="S2" value="5.927199034845035" />
+      <entry key="S5" value="10.138606131710498" />
+      <entry key="S10" value="15.335789126755849" />
+      <entry key="S30" value="22.83336281591954" />
+      <entry key="S60" value="25.6533085172967" />
+      <entry key="M2" value="27.628508716122777" />
+      <entry key="M5" value="33.422193246279555" />
+      <entry key="M10" value="44.84437774294725" />
+      <entry key="M15" value="55.91444197226574" />
+      <entry key="M30" value="79.47949176195824" />
+      <entry key="H1" value="101.15001407226767" />
+      <entry key="H2" value="116.45526166398366" />
+      <entry key="H4" value="126.46214167066576" />
+      <entry key="D1" value="189.30927894037532" />
+      <entry key="W1" value="310.3315853608146" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -170,7 +172,7 @@
       <workItem from="1794466624495" duration="4917000" />
       <workItem from="1794493929910" duration="4768000" />
       <workItem from="1794828262572" duration="55594000" />
-      <workItem from="1795898476533" duration="1816000" />
+      <workItem from="1795898476533" duration="5590000" />
     </task>
     <servers />
   </component>

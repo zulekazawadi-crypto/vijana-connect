@@ -158,3 +158,6 @@ else:
     # Send cookies only over HTTPS on the live site
     CSRF_COOKIE_SECURE = not DEBUG
     SESSION_COOKIE_SECURE = not DEBUG
+
+    # Private folder for uploaded documents. Never map this folder on the Web tab.
+    PRIVATE_MEDIA_ROOT = BASE_DIR / 'private_uploads'
