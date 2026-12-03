@@ -10,9 +10,12 @@ from django.db.models import Count
 from django.http import FileResponse, Http404, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
+
 from .models import Opportunity, Training, Application, Enrollment, Profile, ContactMessage, Payment
 from .forms import RegisterForm, ProfileForm, ApplicationForm, EnrollmentForm, OpportunityForm
 from .mpesa import stk_push, stk_query, format_phone, MpesaError
+
+
 def index(request):
     # Latest active opportunities and counts for the homepage
     active = Opportunity.objects.filter(is_active=True).order_by('-id')
@@ -24,6 +27,7 @@ def index(request):
         'course_count': Training.objects.count(),
     }
     return render(request, 'home/index.html', context)
+
 
 def about(request):
     return render(request, 'home/about.html')
@@ -96,13 +100,13 @@ def apply(request, opp_id):
     """Application form for one opportunity."""
     opportunity = get_object_or_404(Opportunity, id=opp_id)
 
-    # Step 1: the person must have a profile first
+    # The person must have a profile first
     user_profile = Profile.objects.filter(user=request.user).first()
     if user_profile is None:
         messages.info(request, 'Please complete your profile before applying.')
         return redirect('profile')
 
-    # Step 2: Meets Requirements? If not, send them back to Explore Opportunities
+    # Meets Requirements? If not, send them back to Explore Opportunities
     if not opportunity.is_met_by(user_profile.education):
         messages.warning(
             request,
@@ -112,7 +116,7 @@ def apply(request, opp_id):
         )
         return redirect('opportunities')
 
-    # Step 3: stop double applications
+    # Stop double applications
     if Application.objects.filter(user=request.user, opportunity=opportunity).exists():
         messages.info(request, 'You have already applied for this opportunity.')
         return redirect('opportunities')
@@ -153,7 +157,6 @@ def enroll(request, course_id):
         return redirect('training')
 
     if request.method == 'POST':
-        # request.FILES carries the uploaded documents
         form = EnrollmentForm(request.POST, request.FILES, require_docs=course.requires_documents)
         if form.is_valid():
             enrollment = form.save(commit=False)
@@ -190,10 +193,10 @@ def enroll(request, course_id):
         'button_text': 'Enroll Now',
     })
 
+
 @login_required
 def pay(request, enrollment_id):
     """Ask Safaricom to send an M-Pesa PIN prompt to the learner's phone."""
-    # Only the owner of the enrollment can pay for it
     enrollment = get_object_or_404(Enrollment, id=enrollment_id, user=request.user)
     course = enrollment.training
 
@@ -217,7 +220,6 @@ def pay(request, enrollment_id):
         except MpesaError as error:
             messages.error(request, str(error))
         else:
-            # Save a "pending" payment. The callback (Stage 4) will update it later.
             Payment.objects.create(
                 user=request.user,
                 enrollment=enrollment,
@@ -267,13 +269,11 @@ def update_payment(payment, result_code, result_desc, receipt=''):
 @csrf_exempt  # Safaricom is not logged in and cannot send a CSRF token
 def mpesa_callback(request, token):
     """Safaricom posts the payment result here after the customer pays, cancels or fails."""
-    # Only accept calls that use our secret address
     if not settings.MPESA_CALLBACK_SECRET or token != settings.MPESA_CALLBACK_SECRET:
         return JsonResponse({'ResultCode': 1, 'ResultDesc': 'Rejected'}, status=403)
     if request.method != 'POST':
         return JsonResponse({'ResultCode': 1, 'ResultDesc': 'POST only'}, status=405)
 
-    # Read the message Safaricom sent
     try:
         data = json.loads(request.body)
         callback = data['Body']['stkCallback']
@@ -282,8 +282,7 @@ def mpesa_callback(request, token):
     except (ValueError, KeyError, TypeError):
         return JsonResponse({'ResultCode': 1, 'ResultDesc': 'Bad data'}, status=400)
 
-    # Match it to our payment. Only update payments that are still pending,
-    # so the same callback arriving twice cannot change a finished payment.
+    # Only update payments that are still pending, so a repeated callback cannot change a finished payment
     payment = Payment.objects.filter(checkout_request_id=checkout_id).first()
     if payment is not None and payment.status == 'pending':
         receipt = ''
@@ -301,7 +300,6 @@ def mpesa_callback(request, token):
 
         update_payment(payment, result_code, description, receipt)
 
-    # Always answer Safaricom with "accepted"
     return JsonResponse({'ResultCode': 0, 'ResultDesc': 'Accepted'})
 
 

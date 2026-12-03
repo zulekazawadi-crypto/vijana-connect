@@ -10,7 +10,7 @@ urlpatterns = [
     path('about/', views.about, name='about'),
     path('contact/', views.contact, name='contact'),
 
-    # Posting opportunities on the website
+    # Posting opportunities on the website, and reviewing the applicants
     path('post-opportunity/', views.post_opportunity, name='post_opportunity'),
     path('my-postings/', views.my_postings, name='my_postings'),
     path('my-postings/<int:opp_id>/applicants/', views.posting_applicants, name='posting_applicants'),
