@@ -9,7 +9,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.http import FileResponse, Http404, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-
+from django.views.decorators.http import require_POST
 from .models import Opportunity, Training, Application, Enrollment, Profile, ContactMessage, Payment
 from .forms import RegisterForm, ProfileForm, ApplicationForm, EnrollmentForm, OpportunityForm
 from .mpesa import stk_push, stk_query, format_phone, MpesaError
@@ -138,7 +138,7 @@ def apply(request, opp_id):
         'form': form,
         'page_title': 'Apply',
         'heading': f'Apply: {opportunity.title}',
-        'subheading': opportunity.company,
+        'subheading': f'{opportunity.company}. Your details will be shared with the person who posted this opportunity.',
         'button_text': 'Submit Application',
     })
 
@@ -379,3 +379,51 @@ def enrollment_document(request, enrollment_id, kind):
 
     content_type = mimetypes.guess_type(document.name)[0] or 'application/octet-stream'
     return FileResponse(document.open('rb'), content_type=content_type)
+
+
+def can_manage_postings(user, opportunity):
+    """Only the person who posted an opportunity, or staff, may see and review its applicants."""
+    return user.is_staff or (opportunity.posted_by_id is not None and opportunity.posted_by_id == user.id)
+
+
+@login_required
+def posting_applicants(request, opp_id):
+    """The poster sees everyone who applied for their opportunity."""
+    opportunity = get_object_or_404(Opportunity, id=opp_id)
+    if not can_manage_postings(request.user, opportunity):
+        raise Http404
+
+    applications = list(opportunity.applications.select_related('user'))
+    counts = {
+        'total': len(applications),
+        'pending': sum(1 for a in applications if a.status == 'pending'),
+        'selected': sum(1 for a in applications if a.status == 'selected'),
+        'not_selected': sum(1 for a in applications if a.status == 'not_selected'),
+    }
+    return render(request, 'home/posting_applicants.html', {
+        'opportunity': opportunity,
+        'applications': applications,
+        'counts': counts,
+    })
+
+
+@login_required
+@require_POST
+def review_application(request, app_id):
+    """The poster marks an applicant Selected or Not Selected and writes instructions."""
+    application = get_object_or_404(Application, id=app_id)
+    opportunity = application.opportunity
+    if not can_manage_postings(request.user, opportunity):
+        raise Http404
+
+    status = request.POST.get('status')
+    allowed = [choice[0] for choice in Application.STATUS_CHOICES]
+    if status in allowed:
+        application.status = status
+        application.instructions = request.POST.get('instructions', '').strip()[:2000]
+        application.save()
+        messages.success(request, f'Saved your decision for {application.full_name}.')
+    else:
+        messages.error(request, 'Please choose a valid decision.')
+
+    return redirect('posting_applicants', opp_id=opportunity.id)

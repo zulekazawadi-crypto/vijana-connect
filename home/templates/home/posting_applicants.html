@@ -1,0 +1,78 @@
+{% extends 'home/base.html' %}
+
+{% block title %}Applicants | Vijana Connect{% endblock %}
+
+{% block content %}
+
+{% include 'home/partials/page_header.html' with title='Applicants' subtitle=opportunity.title %}
+
+<section class="page-section">
+    <div class="container">
+
+        <div class="mb-4">
+            <a href="{% url 'my_postings' %}" class="text-primary"><i class="bi bi-arrow-left me-1"></i>Back to My Postings</a>
+        </div>
+
+        <!-- Summary -->
+        <div class="info-card mb-4">
+            <h5 class="mb-1">{{ opportunity.title }}</h5>
+            <p class="meta mb-3">{{ opportunity.company }} &bull; Deadline {{ opportunity.deadline|date:"j M Y" }}</p>
+            <span class="status-badge status-pending me-2">{{ counts.pending }} pending</span>
+            <span class="status-badge status-selected me-2">{{ counts.selected }} selected</span>
+            <span class="status-badge status-rejected me-2">{{ counts.not_selected }} not selected</span>
+            <span class="ms-1 text-muted">{{ counts.total }} in total</span>
+        </div>
+
+        {% for app in applications %}
+        <div class="info-card mb-4">
+
+            <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
+                <div>
+                    <h5 class="mb-1">{{ app.full_name }}</h5>
+                    <p class="meta mb-0">Applied on {{ app.applied_at|date:"j M Y, H:i" }}</p>
+                </div>
+                <div>
+                    <span class="status-badge status-{{ app.status }}">{{ app.get_status_display }}</span>
+                </div>
+            </div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-md-4"><i class="bi bi-envelope text-primary me-2"></i><a href="mailto:{{ app.email }}">{{ app.email }}</a></div>
+                <div class="col-md-4"><i class="bi bi-telephone text-primary me-2"></i><a href="tel:{{ app.phone }}">{{ app.phone }}</a></div>
+                <div class="col-md-4"><i class="bi bi-mortarboard text-primary me-2"></i>{{ app.education }}</div>
+            </div>
+
+            {% if app.message %}
+            <div class="instructions-box mb-3">
+                <h6>Why they are a good fit</h6>
+                <p class="mb-0">{{ app.message|linebreaksbr }}</p>
+            </div>
+            {% endif %}
+
+            <!-- The poster's decision -->
+            <form class="contact-form" method="post" action="{% url 'review_application' app.id %}">
+                {% csrf_token %}
+                <label>Your decision</label>
+                <select name="status">
+                    <option value="pending" {% if app.status == 'pending' %}selected{% endif %}>Pending</option>
+                    <option value="selected" {% if app.status == 'selected' %}selected{% endif %}>Selected</option>
+                    <option value="not_selected" {% if app.status == 'not_selected' %}selected{% endif %}>Not Selected</option>
+                </select>
+
+                <label>Instructions for this person (shown if selected)</label>
+                <textarea name="instructions" rows="3" placeholder="For example: Report to our Nairobi office on Monday at 8am with your ID.">{{ app.instructions }}</textarea>
+
+                <button type="submit" class="apply-btn">Save decision</button>
+            </form>
+
+        </div>
+        {% empty %}
+        <div class="text-center">
+            <p>Nobody has applied yet.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

@@ -13,6 +13,8 @@ urlpatterns = [
     # Posting opportunities on the website
     path('post-opportunity/', views.post_opportunity, name='post_opportunity'),
     path('my-postings/', views.my_postings, name='my_postings'),
+    path('my-postings/<int:opp_id>/applicants/', views.posting_applicants, name='posting_applicants'),
+    path('applications/<int:app_id>/review/', views.review_application, name='review_application'),
 
     # Apply and enroll (the number in the address is the item's id)
     path('apply/<int:opp_id>/', views.apply, name='apply'),
